@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rio Sapta Herro | HSE Professional</title>
+
+  <style>
+    :root {
+      --primary: #0f5132;
+      --secondary: #198754;
+      --accent: #ffc107;
+      --dark: #1f2933;
+      --light: #f8f9fa;
+      --gray: #6c757d;
+      --white: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Arial, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--light);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    header {
+      min-height: 100vh;
+      background:
+        linear-gradient(rgba(15, 81, 50, 0.86), rgba(15, 81, 50, 0.88)),
+        url("https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover;
+      background-position: center;
+      color: var(--white);
+      display: flex;
+      flex-direction: column;
+    }
+
+    nav {
+      width: 100%;
+      padding: 22px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+      transition: 0.3s;
+    }
+
+    nav.scrolled {
+      background: rgba(15, 81, 50, 0.97);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18);
+      padding: 14px 8%;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .hero {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: center;
+      gap: 50px;
+      padding: 120px 8% 60px;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(2.3rem, 5vw, 4.4rem);
+      line-height: 1.12;
+      margin-bottom: 18px;
+    }
+
+    .hero-text h1 span {
+      color: var(--accent);
+    }
+
+    .hero-text h2 {
+      font-size: 1.35rem;
+      font-weight: 500;
+      margin-bottom: 22px;
+      color: #e9f7ef;
+    }
+
+    .hero-text p {
+      max-width: 680px;
+      font-size: 1.05rem;
+      margin-bottom: 30px;
+      color: #f1f5f9;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 24px;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: 0.3s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #212529;
+    }
+
+    .btn-primary:hover {
+      background: #ffda58;
+      transform: translateY(-3px);
+    }
+
+    .btn-outline {
+      border: 2px solid var(--white);
+      color: var(--white);
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      background: var(--white);
+      color: var(--primary);
+      transform: translateY(-3px);
+    }
+
+    .profile-card {
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(10px);
+      border-radius: 28px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.22);
+    }
+
+    .profile-card img {
+      width: 100%;
+      max-width: 330px;
+      height: 390px;
+      object-fit: cover;
+      border-radius: 24px;
+      border: 5px solid rgba(255, 255, 255, 0.85);
+      margin-bottom: 20px;
+      background: #ddd;
+    }
+
+    .profile-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 6px;
+    }
+
+    .profile-card p {
+      color: #e9f7ef;
+    }
+
+    section {
+      padding: 85px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title span {
+      color: var(--secondary);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 0.9rem;
+    }
+
+    .section-title h2 {
+      font-size: 2.3rem;
+      margin-top: 8px;
+      color: var(--dark);
+    }
+
+    .about {
+      background: var(--white);
+    }
+
+    .about-content {
+      max-width: 1000px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 35px;
+      align-items: start;
+    }
+
+    .about-text p {
+      margin-bottom: 18px;
+      color: #3f4a54;
+    }
+
+    .highlight-box {
+      background: #eef8f2;
+      border-left: 6px solid var(--secondary);
+      padding: 24px;
+      border-radius: 16px;
+    }
+
+    .highlight-box h3 {
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .services {
+      background: #f3f6f4;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--white);
+      padding: 30px;
+      border-radius: 22px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+      transition: 0.3s;
+      border-top: 5px solid var(--secondary);
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.12);
+    }
+
+    .service-card .icon {
+      font-size: 2.4rem;
+      margin-bottom: 16px;
+    }
+
+    .service-card h3 {
+      margin-bottom: 12px;
+      color: var(--primary);
+    }
+
+    .service-card p {
+      color: var(--gray);
+    }
+
+    .commitment {
+      background:
+        linear-gradient(rgba(25, 135, 84, 0.92), rgba(15, 81, 50, 0.95)),
+        url("https://images.unsplash.com/photo-1581092919535-7146ff1a590b?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover;
+      background-position: center;
+      color: var(--white);
+      text-align: center;
+    }
+
+    .commitment h2 {
+      font-size: 2.4rem;
+      margin-bottom: 18px;
+    }
+
+    .commitment p {
+      max-width: 850px;
+      margin: auto;
+      font-size: 1.08rem;
+      color: #f8f9fa;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+      margin-top: 45px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.14);
+      padding: 28px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .stat-box h3 {
+      font-size: 2rem;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .contact {
+      background: var(--white);
+    }
+
+    .contact-box {
+      max-width: 850px;
+      margin: auto;
+      background: #f3f6f4;
+      border-radius: 24px;
+      padding: 38px;
+      text-align: center;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.08);
+    }
+
+    .contact-box h3 {
+      font-size: 1.8rem;
+      color: var(--primary);
+      margin-bottom: 15px;
+    }
+
+    .contact-box p {
+      color: var(--gray);
+      margin-bottom: 25px;
+    }
+
+    footer {
+      background: #111827;
+      color: #d1d5db;
+      text-align: center;
+      padding: 24px 8%;
+      font-size: 0.95rem;
+    }
+
+    footer span {
+      color: var(--accent);
+    }
+
+    .menu-btn {
+      display: none;
+      font-size: 1.8rem;
+      color: var(--white);
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .about-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .about-text {
+        text-align: left;
+      }
+
+      .service-grid,
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .profile-card {
+        max-width: 420px;
+        margin: auto;
+      }
+    }
+
+    @media (max-width: 680px) {
+      nav {
+        padding: 18px 6%;
+      }
+
+      nav.scrolled {
+        padding: 12px 6%;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 68px;
+        right: 6%;
+        width: 220px;
+        background: var(--primary);
+        flex-direction: column;
+        gap: 0;
+        border-radius: 16px;
+        overflow: hidden;
+        display: none;
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.22);
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .nav-links li {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .nav-links a {
+        display: block;
+        padding: 14px 18px;
+      }
+
+      .hero {
+        padding: 105px 6% 50px;
+      }
+
+      section {
+        padding: 65px 6%;
+      }
+
+      .service-grid,
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-card img {
+        height: 340px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header id="home">
+    <nav id="navbar">
+      <div class="logo">Rio<span>HSE</span></div>
+
+      <button class="menu-btn" id="menuBtn">☰</button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">Tentang Saya</a></li>
+        <li><a href="#services">Keahlian</a></li>
+        <li><a href="#commitment">Komitmen</a></li>
+        <li><a href="#contact">Kontak</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero">
+      <div class="hero-text">
+        <h1>Rio Sapta Herro<br><span>HSE Professional</span></h1>
+        <h2>Committed to Safety, Health, Environment & Operational Excellence</h2>
+        <p>
+          Saya adalah seorang profesional di bidang Health, Safety, and Environment
+          yang berkomitmen membangun budaya kerja aman, patuh terhadap regulasi,
+          serta mendorong peningkatan berkelanjutan dalam pengelolaan risiko,
+          keselamatan kerja, dan perlindungan lingkungan.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#about" class="btn btn-primary">Profil Saya</a>
+          <a href="#contact" class="btn btn-outline">Hubungi Saya</a>
+        </div>
+      </div>
+
+      <div class="profile-card">
+        <img 
+          src="https://raw.githubusercontent.com/riosapta77/riosapta77/refs/heads/main/jpg/WhatsApp%20Image%202026-06-09%20at%2017.01.10.jpeg"
+          alt="Foto Rio Sapta Herro"
+          onerror="this.src='https://via.placeholder.com/400x500?text=Rio+Sapta+Herro';"
+        />
+        <h3>Rio Sapta Herro</h3>
+        <p>Energy Marshall | HSE Professional</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="about" id="about">
+    <div class="section-title">
+      <span>Tentang Saya</span>
+      <h2>Profil Profesional</h2>
+    </div>
+
+    <div class="about-content">
+      <div class="about-text">
+        <p>
+          Sebagai HSE Professional, saya memiliki perhatian besar terhadap
+          pencegahan insiden, pengendalian bahaya, kepatuhan standar keselamatan,
+          serta peningkatan kesadaran pekerja terhadap pentingnya perilaku aman
+          di area kerja.
+        </p>
+
+        <p>
+          Dalam menjalankan peran sebagai Energy Marshall, saya mendukung
+          implementasi keselamatan energi, pengawasan pekerjaan berisiko,
+          penerapan prosedur isolasi energi, serta memastikan aktivitas
+          operasional berjalan sesuai prinsip safe execution.
+        </p>
+
+        <p>
+          Saya percaya bahwa keselamatan bukan hanya kewajiban prosedural,
+          tetapi merupakan nilai utama yang harus tertanam dalam setiap keputusan,
+          tindakan, dan budaya kerja sehari-hari.
+        </p>
+      </div>
+
+      <div class="highlight-box">
+        <h3>Safety Mindset</h3>
+        <p>
+          “Setiap pekerjaan harus direncanakan dengan aman, dilakukan dengan
+          disiplin, diawasi dengan konsisten, dan dievaluasi untuk perbaikan
+          berkelanjutan.”
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="section-title">
+      <span>Keahlian</span>
+      <h2>Area Kompetensi HSE</h2>
+    </div>
+
+    <div class="service-grid">
+      <div class="service-card">
+        <div class="icon">🦺</div>
+        <h3>Safety Leadership</h3>
+        <p>
+          Mendorong budaya keselamatan melalui komunikasi aktif, coaching,
+          inspeksi lapangan, dan kepemimpinan berbasis keteladanan.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <div class="icon">⚠️</div>
+        <h3>Risk Assessment</h3>
+        <p>
+          Mengidentifikasi bahaya, menilai risiko, serta memastikan kontrol
+          pencegahan diterapkan sebelum pekerjaan dimulai.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <div class="icon">🔒</div>
+        <h3>Energy Isolation</h3>
+        <p>
+          Mendukung pengendalian energi berbahaya melalui penerapan prosedur
+          isolasi, verifikasi, dan koordinasi pekerjaan aman.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <div class="icon">📋</div>
+        <h3>Compliance & Audit</h3>
+        <p>
+          Memastikan aktivitas kerja sesuai regulasi, standar perusahaan,
+          prosedur HSE, serta praktik kerja aman.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <div class="icon">🌱</div>
+        <h3>Environment Awareness</h3>
+        <p>
+          Mendukung kepedulian terhadap lingkungan melalui pengelolaan dampak,
+          efisiensi sumber daya, dan perilaku kerja bertanggung jawab.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <div class="icon">🚑</div>
+        <h3>Incident Prevention</h3>
+        <p>
+          Fokus pada pencegahan kecelakaan melalui observasi, pelaporan kondisi
+          tidak aman, investigasi, dan pembelajaran insiden.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="commitment" id="commitment">
+    <h2>Komitmen Keselamatan</h2>
+    <p>
+      Saya berkomitmen untuk menjaga setiap pekerja pulang dengan selamat,
+      mendukung operasi yang andal, serta menciptakan tempat kerja yang aman,
+      sehat, produktif, dan peduli terhadap lingkungan.
+    </p>
+
+    <div class="stats">
+      <div class="stat-box">
+        <h3>01</h3>
+        <p>Safety First</p>
+      </div>
+
+      <div class="stat-box">
+        <h3>02</h3>
+        <p>Risk Control</p>
+      </div>
+
+      <div class="stat-box">
+        <h3>03</h3>
+        <p>Compliance</p>
+      </div>
+
+      <div class="stat-box">
+        <h3>04</h3>
+        <p>Continuous Improvement</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="section-title">
+      <span>Kontak</span>
+      <h2>Mari Terhubung</h2>
+    </div>
+
+    <div class="contact-box">
+      <h3>Siap Berkolaborasi dalam Keselamatan Kerja</h3>
+      <p>
+        Untuk diskusi terkait HSE, safety leadership, risk management, atau
+        penguatan budaya keselamatan kerja, silakan hubungi saya.
+      </p>
+
+      <a href="mailto:your.email@example.com" class="btn btn-primary">
+        Kirim Email
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <p>
+      © <span id="year"></span> Rio Sapta Herro. Built with Safety Mindset &
+      Professional Commitment.
+    </p>
+  </footer>
+
+  <script>
+    const navbar = document.getElementById("navbar");
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    const year = document.getElementById("year");
+
+    year.textContent = new Date().getFullYear();
+
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 60) {
+        navbar.classList.add("scrolled");
+      } else {
+        navbar.classList.remove("scrolled");
+      }
+    });
+
+    menuBtn.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+      });
+    });
+  </script>
+</body>
+</html>
